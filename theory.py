@@ -27,7 +27,6 @@ def get_student_params(student_id: str) -> dict[str, int]:
         "d3": 2 + ((digest >> 28) % 5) * 2,
     }
 
-
 # ==============================================================================
 # Part 2A: Tight Big-O Classification of Code Snippets (1 Point)
 # ==============================================================================
@@ -69,18 +68,15 @@ def get_student_params(student_id: str) -> dict[str, int]:
 #             for k in range(j, n):
 #                 total += 1
 
-
 def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
-    # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)", # Linear time ลูปนอกวิ่งตามจำนวน n ลูปในวิ่งตามจำนวนคงที่ 200 
+        "snippet_2": "O(log n)",# Logarithmic time เนื่องจาก k เพิ่มขึ้นเป็น 3 เท่าในแต่ละรอบของลูป while
+        "snippet_3": "O(n log n)",# Linearithmic time ลูปนอกวิ่งตามจำนวน n ลูปในลดค่าของ m ลงครึ่งหนึ่งในแต่ละรอบของลูป while
+        "snippet_4": "O(n^2)",# Quadratic time ลูปนอกวิ่งตามจำนวน n ลูปในวิ่งตามจำนวน n/2 ในแต่ละรอบของลูป for
+        "snippet_5": "O(n^3)",# Cubic time ลูปนอกวิ่งตามจำนวน n ลูปกลางวิ่งตามจำนวน n ลูปในวิ่งตามจำนวน n ในแต่ละรอบของลูป for
     }
-
 
 # ==============================================================================
 # Part 2B: Formal Asymptotic Witness Proofs — Personalized to Your Student ID (1 Point)
@@ -89,6 +85,10 @@ def snippet_complexities() -> dict[str, str]:
 # There are infinitely many valid witnesses; the autograder checks the formal
 # inequalities mathematically for all integers n >= n0.
 
+# Student ID 6801012610014:
+#   t_O(n)     = 7n^2 + 15n + 100
+#   t_Omega(n) = 8n^3 - 10n^2
+#   t_Theta(n) = 5n^2 - 4n + 2
 
 def big_o_witness() -> tuple[float, int]:
     """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
@@ -97,9 +97,9 @@ def big_o_witness() -> tuple[float, int]:
       - c > 0 and n0 >= 0 (n0 is an integer)
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
-
+    # For n >= 1, 15n <= 15n^2 and 100 <= 100n^2
+    # => t_O(n) <= (7 + 15 + 100) n^2 = 122 n^2
+    return (122, 1)
 
 def big_omega_witness() -> tuple[float, int]:
     """Return (c, n0) proving t_Omega(n) = a2*n^3 - b2*n^2 is in Omega(n^3).
@@ -108,9 +108,8 @@ def big_omega_witness() -> tuple[float, int]:
       - c > 0 and n0 >= 0 (n0 is an integer)
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
-    # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
-
+    # 8n^3 - 10n^2 >= 4n^3 <=> 4n^3 >= 10n^2 <=> n >= 2.5 -> n0 = 3
+    return (4, 3)
 
 def big_theta_witness() -> tuple[float, float, int]:
     """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
@@ -119,9 +118,10 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c1 > 0, c2 > 0, and n0 >= 0 (n0 is an integer)
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
-    # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
-
+    # Upper : 5n^2 - 4n + 2 <= 5n^2 + 2 <= 7n^2 for n >= 1         -> c1 = 7
+    # Lower : 5n^2 - 4n + 2 >= 2.5n^2 when 2.5n^2 >= 4n (n >= 1.6) -> c2 = 2.5
+    # n0 = 2
+    return (7, 2.5, 2)
 
 def _print_personalized_equations() -> None:
     student_file = Path(__file__).resolve().parent / "student.json"
@@ -142,7 +142,6 @@ def _print_personalized_equations() -> None:
     print(f"1. Big-O:     t_O(n)     = {p['a1']}n^2 + {p['b1']}n + {p['d1']}   in O(n^2)")
     print(f"2. Big-Omega: t_Omega(n) = {p['a2']}n^3 - {p['b2']}n^2          in Omega(n^3)")
     print(f"3. Big-Theta: t_Theta(n) = {p['a3']}n^2 - {p['b3']}n + {p['d3']}   in Theta(n^2)")
-
 
 if __name__ == "__main__":
     _print_personalized_equations()
